@@ -1,0 +1,13 @@
+# Yosys synthesis + latch check for the delivered top.
+read_verilog -sv rtl/ecc_secded.v rtl/ecc_store.v rtl/top_ecc_mem.v
+hierarchy -top top_ecc_mem
+proc
+opt
+check -assert
+# The single array is inferred as a memory; flatten to logic for the generic
+# gate mapping so the netlist is technology independent.
+memory_collect
+select -assert-none t:$dlatch
+synth -top top_ecc_mem
+stat
+write_verilog -noattr syn/top_ecc_mem_netlist.v

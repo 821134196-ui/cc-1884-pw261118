@@ -32,3 +32,12 @@ test-results/
 *.sqlite3-shm
 *.sqlite3-journal
 !*.traineddata.gz
+
+# HDL build outputs
+sim/build/
+syn/*_netlist.v
+*.vcd
+*.out
+
+# Windows
+Thumbs.db

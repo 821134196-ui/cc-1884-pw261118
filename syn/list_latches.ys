@@ -1,0 +1,6 @@
+read_verilog -sv rtl/ecc_secded.v rtl/ecc_store.v rtl/top_ecc_mem.v
+hierarchy -top top_ecc_mem
+proc
+opt
+select -assert-none t:$dlatch
+select -count t:$dlatch
